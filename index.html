@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Meteor vs Bumi</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* header */
+header {
+  padding: 20px;
+  font-size: 28px;
+  color: cyan;
+}
+
+/* bumi */
+.earth {
+  width: 120px;
+  height: 120px;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg');
+  background-size: cover;
+  border-radius: 50%;
+  margin: 40px auto;
+  animation: spin 10s linear infinite;
+  box-shadow: 0 0 20px cyan;
+}
+
+@keyframes spin {
+  from {transform: rotate(0deg);}
+  to {transform: rotate(360deg);}
+}
+
+/* meteor */
+.meteor {
+  position: fixed;
+  top: -50px;
+  left: 20%;
+  width: 10px;
+  height: 60px;
+  background: linear-gradient(white, red);
+  animation: fall 1s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(300px, 100vh);
+    opacity: 0;
+  }
+}
+
+/* ledakan */
+.explosion {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, yellow, red, transparent);
+  border-radius: 50%;
+  animation: boom 0.5s ease-out forwards;
+}
+
+@keyframes boom {
+  from {transform: scale(0.5); opacity: 1;}
+  to {transform: scale(2); opacity: 0;}
+}
+
+/* bintang */
+.star {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* tombol */
+button {
+  padding: 10px 15px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  background: cyan;
+  cursor: pointer;
+}
+
+/* popup */
+.popup {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🌍 Simulasi Meteor vs Bumi ☄️
+</header>
+
+<div class="earth" onclick="infoBumi()"></div>
+
+<div>
+<button onclick="jatuhkanMeteor()">☄️ Jatuhkan Meteor</button>
+<button onclick="playSound()">🎵 Suara</button>
+</div>
+
+<section>
+<h3>👥 Anggota</h3>
+<p>[Isi nama kamu]</p>
+
+<h3>🧪 Alat & Bahan</h3>
+<p>Bola, cat, kapas, dome, dll</p>
+
+<h3>📝 Langkah</h3>
+<p>Buat bumi, tambah meteor, susun di dome</p>
+
+<h3>🤯 Fun Fact</h3>
+<p>Meteor terbakar saat masuk atmosfer bumi!</p>
+</section>
+
+<div class="popup" id="popup">
+Atmosfer bumi melindungi kita dari meteor kecil 😆
+<br><br>
+<button onclick="tutup()">Tutup</button>
+</div>
+
+<audio id="sound">
+<source src="https://www.soundjay.com/explosion/sounds/explosion-01.mp3">
+</audio>
+
+<script>
+function jatuhkanMeteor() {
+  let m = document.createElement("div");
+  m.className = "meteor";
+  document.body.appendChild(m);
+
+  setTimeout(() => {
+    m.remove();
+
+    let boom = document.createElement("div");
+    boom.className = "explosion";
+    boom.style.left = "50%";
+    boom.style.top = "50%";
+    document.body.appendChild(boom);
+
+    setTimeout(() => boom.remove(), 500);
+
+  }, 1000);
+}
+
+function infoBumi() {
+  document.getElementById("popup").style.display = "block";
+}
+
+function tutup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+function playSound() {
+  document.getElementById("sound").play();
+}
+
+/* klik = bintang */
+document.body.addEventListener("click", function(e) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.left = e.clientX + "px";
+  star.style.top = e.clientY + "px";
+  document.body.appendChild(star);
+
+  setTimeout(() => star.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
